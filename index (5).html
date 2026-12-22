@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جناح ترافل للسفريات والشحن الدولي | تتبع الشحنات</title>
+  <style>
+    :root {
+      --bg: #f4f8fc;
+      --bg-accent: #e6f1fb;
+      --navy: #0a2540;
+      --blue: #0d6efd;
+      --sky: #38bdf8;
+      --text: #102a43;
+      --muted: #5b7083;
+      --card: #ffffff;
+      --border: #d9e6f2;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(160deg, #ffffff 0%, var(--bg) 55%, var(--bg-accent) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(10, 37, 64, 0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 42px; width: auto; object-fit: contain; }
+    .brand-fallback {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; font-weight: 800; display: grid; place-items: center;
+      font-size: 0.95rem;
+    }
+    .brand h1 { margin: 0; font-size: 1rem; color: var(--navy); line-height: 1.2; }
+    .brand small { color: var(--blue); font-size: 0.78rem; font-weight: 600; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button, select, input {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.92; }
+    button.ghost {
+      background: #f0f6fc;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    button.ghost.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    input, select { background: #fff; color: var(--text); width: 100%; }
+    input:focus, select:focus { outline: 2px solid rgba(13, 110, 253, 0.25); border-color: var(--blue); }
+    main { max-width: 980px; margin: 22px auto; padding: 0 16px 40px; display: grid; gap: 18px; }
+    .hero-title { text-align: center; margin: 4px 0 8px; }
+    .hero-title h2 { margin: 0; font-size: 1.6rem; color: var(--navy); }
+    .hero-title p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(10, 37, 64, 0.08);
+      scroll-margin-top: 130px;
+    }
+    .card h2 { margin-top: 0; color: var(--navy); font-size: 1.2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    .hidden { display: none !important; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+    @media (max-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    .step {
+      padding: 10px 8px; border-radius: 12px; text-align: center;
+      font-size: 0.82rem; border: 1px solid var(--border); color: var(--muted); background: #f8fbff;
+    }
+    .step.done {
+      border-color: var(--blue); color: var(--navy); font-weight: 700;
+      background: #e8f2ff;
+    }
+    .price-box {
+      margin-top: 14px; padding: 16px; border-radius: 14px;
+      background: #f4f8fc; border: 1px solid var(--border);
+      color: var(--navy);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+    th { color: var(--navy); background: #f0f6fc; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; }
+    .wa-link {
+      display: inline-block; color: var(--navy); font-weight: 600;
+      text-decoration: none; border: 1px solid var(--blue); background: #fff;
+      padding: 9px 14px; border-radius: 12px;
+    }
+    .admin-trigger {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e8f2ff;
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    footer {
+      text-align: center; padding: 18px 16px 28px; color: var(--muted); font-size: 0.88rem;
+      border-top: 1px solid var(--border); background: rgba(255,255,255,0.85);
+    }
+    footer strong { color: var(--navy); }
+    #printSheet { display: none; }
+    @media print {
+      header, nav, main, footer, .no-print { display: none !important; }
+      #printSheet {
+        display: block !important; background: #fff; color: #0a2540;
+        padding: 28px; border: 2px solid #0a2540; border-radius: 12px;
+      }
+      #printSheet h2 { margin-top: 0; color: #0a2540; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="JANAH TRAVEL" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='grid';" />
+      <div id="logoFallback" class="brand-fallback" style="display:none;">JT</div>
+      <div>
+        <h1>JANAH TRAVEL</h1>
+        <small id="syncStatus">للسفريات والشحن الدولي</small>
+      </div>
+    </div>
+    <nav>
+      <button id="btn-track" class="ghost active" onclick="showTab('track')">تتبع الشحنة</button>
+      <button id="btn-calc" class="ghost" onclick="showTab('calc')">حاسبة الأسعار</button>
+      <button id="btn-admin" class="ghost hidden" onclick="showTab('admin')">لوحة الإدارة</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-title">
+      <h2>تتبع شحنتك لحظة بلحظة</h2>
+      <p>شحن صادر ووارد من وإلى أكثر من 220 دولة</p>
+    </div>
+
+    <section id="tab-track" class="card">
+      <h2>تتبع الشحنات الدولية</h2>
+      <div class="grid-2">
+        <input id="trackInput" placeholder="أدخل رقم الشحنة (مثال: JNH 220 2026)" />
+        <button onclick="searchShipment()">بحث وتتبع</button>
+      </div>
+      <div id="trackResult" style="margin-top:16px;"></div>
+    </section>
+
+    <section id="tab-calc" class="card hidden">
+      <h2>حاسبة أسعار الشحن</h2>
+      <div class="grid-2">
+        <div>
+          <label>الاتجاه</label>
+          <select id="direction" onchange="calcPrice()">
+            <option value="outbound">صادر</option>
+            <option value="inbound">وارد</option>
+          </select>
+        </div>
+        <div>
+          <label>الوجهة / المنطقة</label>
+          <select id="zone" onchange="calcPrice()">
+            <option value="gulf">الخليج (SAR)</option>
+            <option value="us">الولايات المتحدة (USD)</option>
+            <option value="eu">أوروبا (USD)</option>
+            <option value="jo">الأردن (USD)</option>
+            <option value="ye">اليمن (USD)</option>
+          </select>
+        </div>
+        <div>
+          <label>الوزن (كجم)</label>
+          <input id="weight" type="number" min="0.5" step="0.5" value="5" oninput="calcPrice()" />
+        </div>
+        <div>
+          <label>رسوم إضافية (USD)</label>
+          <input id="extraUsd" type="number" min="0" step="1" value="0" oninput="calcPrice()" />
+        </div>
+      </div>
+      <div id="calcOutput" class="price-box"></div>
+    </section>
+
+    <section id="tab-admin" class="card hidden">
+      <div class="admin-badge">
+        <span>وضع الإدارة مفعل</span>
+        <button type="button" class="ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="logoutAdmin()">خروج</button>
+      </div>
+      <h2>إدارة الشحنات وإصدار بوليصة PDF</h2>
+      <div class="grid-2">
+        <input id="trk" placeholder="رقم البوليصة (مثال: JNH-220-2026)" />
+        <input id="client" placeholder="اسم العميل / المستلم" />
+        <input id="route" placeholder="الوجهة / المسار" />
+        <select id="stage">
+          <option value="1">1. تم الاستلام</option>
+          <option value="2">2. قيد التجهيز</option>
+          <option value="3">3. قيد الشحن</option>
+          <option value="4">4. التخليص الجمركي</option>
+          <option value="5">5. تم التسليم</option>
+        </select>
+        <input id="notes" placeholder="ملاحظة التتبع للعميل" />
+        <input id="amount" placeholder="قيمة الشحن (مثال: 145 USD)" />
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="upsertShipment()">حفظ ومزامنة الشحنة</button>
+        <button class="ghost" onclick="printSelected()">طباعة بوليصة PDF</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>البوليصة</th>
+            <th>العميل</th>
+            <th>الوجهة</th>
+            <th>المرحلة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="shipmentsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <strong>جناح ترافل للسفريات والشحن الدولي</strong> — صلالة - عدن | @janahtravel_ye | +967 782 326 580
+    <div style="margin-top:6px;">
+      <button type="button" class="admin-trigger" onclick="openAdminLogin()">دخول الإدارة</button>
+    </div>
+  </footer>
+
+  <div id="printSheet"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAAwXxc47HIHBrApXibi9GAeeal5JYJzBk",
+      authDomain: "janah-travel-tracking.firebaseapp.com",
+      projectId: "janah-travel-tracking",
+      storageBucket: "janah-travel-tracking.firebasestorage.app",
+      messagingSenderId: "164523786819",
+      appId: "1:164523786819:web:682c2c62b82273cdc08af6",
+      measurementId: "G-CMC9H478VJ"
+    };
+
+    const ADMIN_PIN = "2026";
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+    const db = getFirestore(app);
+
+    const STAGE_NAMES = [
+      "تم الاستلام",
+      "قيد التجهيز",
+      "قيد الشحن",
+      "التخليص الجمركي",
+      "تم التسليم"
+    ];
+
+    let shipments = JSON.parse(localStorage.getItem("jt_shipments_cache") || "[]");
+    let currentSelected = null;
+    let isAdminUnlocked = sessionStorage.getItem("jt_admin_auth") === "1";
+
+    function syncAdminUi() {
+      const btnAdmin = document.getElementById("btn-admin");
+      btnAdmin.classList.toggle("hidden", !isAdminUnlocked);
+      if (!isAdminUnlocked && !document.getElementById("tab-admin").classList.contains("hidden")) {
+        showTab("track");
+      }
+    }
+
+    window.openAdminLogin = function() {
+      if (isAdminUnlocked) {
+        syncAdminUi();
+        showTab("admin");
+        return;
+      }
+      const pin = prompt("أدخل رمز الإدارة:");
+      if (pin === null) return;
+      if (pin.trim() === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem("jt_admin_auth", "1");
+        syncAdminUi();
+        showTab("admin");
+      } else {
+        alert("رمز الإدارة غير صحيح.");
+      }
+    };
+
+    window.logoutAdmin = function() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem("jt_admin_auth");
+      syncAdminUi();
+      showTab("track");
+    };
+
+    function renderTable() {
+      const tbody = document.getElementById("shipmentsBody");
+      tbody.innerHTML = shipments.map(s => `
+        <tr>
+          <td>${s.trackingNumber}</td>
+          <td>${s.client || "-"}</td>
+          <td>${s.route || "-"}</td>
+          <td>${STAGE_NAMES[(s.stage || 1) - 1] || "-"}</td>
+          <td><button class="ghost" onclick="window.selectForPrint('${s.trackingNumber}')">طباعة</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTrackCard(s) {
+      const box = document.getElementById("trackResult");
+      if (!s) {
+        box.innerHTML = `<div class="price-box">لم يتم العثور على هذا الرقم.<br><a class="wa-link" target="_blank" href="https://wa.me/967782326580">تواصل عبر واتساب +967 782 326 580</a></div>`;
+        return;
+      }
+      currentSelected = s;
+      const stepsHtml = STAGE_NAMES.map((name, idx) =>
+        `<div class="step ${(idx + 1) <= (s.stage || 1) ? "done" : ""}">${idx + 1}. ${name}</div>`
+      ).join("");
+      box.innerHTML = `
+        <div class="price-box">
+          <strong>رقم الشحنة:</strong> ${s.trackingNumber} | <strong>العميل:</strong> ${s.client || "-"}<br>
+          <strong>الوجهة:</strong> ${s.route || "-"} | <strong>المبلغ:</strong> ${s.amount || "-"}<br>
+          <strong>آخر تحديث:</strong> ${s.notes || "قيد المتابعة"}
+          <div class="steps">${stepsHtml}</div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button onclick="window.printShipmentObj('${s.trackingNumber}')">طباعة بوليصة PDF</button>
+            <a class="wa-link" target="_blank" href="https://wa.me/967782326580?text=${encodeURIComponent("استفسار عن شحنة " + s.trackingNumber)}">واتساب جناح ترافل</a>
+          </div>
+        </div>
+      `;
+    }
+
+    window.showTab = function(tab) {
+      if (tab === "admin" && !isAdminUnlocked) {
+        openAdminLogin();
+        return;
+      }
+      ["track", "calc", "admin"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+        document.getElementById("btn-" + id).classList.toggle("active", id === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.searchShipment = function() {
+      const code = document.getElementById("trackInput").value.trim();
+      const found = shipments.find(s => s.trackingNumber.toLowerCase() === code.toLowerCase());
+      renderTrackCard(found);
+    };
+
+    window.calcPrice = function() {
+      const dir = document.getElementById("direction").value;
+      const zone = document.getElementById("zone").value;
+      const w = Math.max(0.5, parseFloat(document.getElementById("weight").value) || 0);
+      const extra = Math.max(0, parseFloat(document.getElementById("extraUsd").value) || 0);
+      const baseRates = {
+        gulf: { unit: "SAR", perKg: w <= 5 ? 38 : 32, min: 145 },
+        us:   { unit: "USD", perKg: w <= 5 ? 19 : 16, min: 95 },
+        eu:   { unit: "USD", perKg: w <= 5 ? 17 : 14.5, min: 85 },
+        jo:   { unit: "USD", perKg: w <= 5 ? 14 : 12, min: 70 },
+        ye:   { unit: "USD", perKg: w <= 5 ? 12 : 10, min: 55 }
+      };
+      const cfg = baseRates[zone];
+      let subtotal = Math.max(cfg.min, w * cfg.perKg);
+      if (dir === "outbound") subtotal = subtotal * 1.15;
+      const total = (subtotal + extra).toFixed(2);
+      document.getElementById("calcOutput").innerHTML = `
+        <strong>التكلفة التقديرية:</strong> ${total} ${cfg.unit}<br>
+        <small style="color:var(--muted)">الوزن المحتسب: ${w} كجم</small>
+      `;
+    };
+
+    window.upsertShipment = async function() {
+      if (!isAdminUnlocked) return openAdminLogin();
+      const trackingNumber = document.getElementById("trk").value.trim();
+      if (!trackingNumber) return alert("أدخل رقم البوليصة.");
+      const payload = {
+        trackingNumber,
+        client: document.getElementById("client").value.trim(),
+        route: document.getElementById("route").value.trim(),
+        stage: Number(document.getElementById("stage").value || 1),
+        notes: document.getElementById("notes").value.trim(),
+        amount: document.getElementById("amount").value.trim()
+      };
+      currentSelected = payload;
+      try {
+        await setDoc(doc(db, "shipments", trackingNumber), { ...payload, updatedAt: serverTimestamp() }, { merge: true });
+        document.getElementById("syncStatus").textContent = "متصل (مزامنة حية)";
+      } catch (_) {
+        shipments = [payload, ...shipments.filter(x => x.trackingNumber !== trackingNumber)];
+        localStorage.setItem("jt_shipments_cache", JSON.stringify(shipments));
+        renderTable();
+        document.getElementById("syncStatus").textContent = "وضع محلي مؤقت";
+      }
+    };
+
+    function buildPrintHtml(s) {
+      return `
+        <h2>JANAH TRAVEL — جناح ترافل للسفريات والشحن الدولي</h2>
+        <p><strong>رقم الشحنة:</strong> ${s.trackingNumber} | <strong>العميل:</strong> ${s.client || "-"}</p>
+        <p><strong>الوجهة:</strong> ${s.route || "-"} | <strong>الحالة:</strong> ${STAGE_NAMES[(s.stage || 1) - 1] || "-"}</p>
+        <p><strong>القيمة:</strong> ${s.amount || "-"} | <strong>ملاحظات:</strong> ${s.notes || "-"}</p>
+        <p><strong>للتواصل:</strong> +967 782 326 580 | @janahtravel_ye | صلالة - عدن</p>
+      `;
+    }
+
+    window.selectForPrint = function(code) {
+      const s = shipments.find(x => x.trackingNumber === code);
+      if (!s) return;
+      currentSelected = s;
+      document.getElementById("trk").value = s.trackingNumber;
+      document.getElementById("client").value = s.client || "";
+      document.getElementById("route").value = s.route || "";
+      document.getElementById("stage").value = s.stage || 1;
+      document.getElementById("notes").value = s.notes || "";
+      document.getElementById("amount").value = s.amount || "";
+      document.getElementById("printSheet").innerHTML = buildPrintHtml(s);
+      window.print();
+    };
+
+    window.printShipmentObj = function(code) { window.selectForPrint(code); };
+
+    window.printSelected = function() {
+      if (!currentSelected) return alert("اختر أو احفظ الشحنة أولاً.");
+      document.getElementById("printSheet").innerHTML = buildPrintHtml(currentSelected);
+      window.print();
+    };
+
+    onSnapshot(
+      collection(db, "shipments"),
+      (snap) => {
+        shipments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        localStorage.setItem("jt_shipments_cache", JSON.stringify(shipments));
+        renderTable();
+        document.getElementById("syncStatus").textContent = "متصل (مزامنة حية)";
+      },
+      () => {
+        renderTable();
+        document.getElementById("syncStatus").textContent = "للسفريات والشحن الدولي";
+      }
+    );
+
+    if (window.location.hash === "#admin") {
+      openAdminLogin();
+    }
+    syncAdminUi();
+    calcPrice();
+    renderTable();
+  </script>
+</body>
+</html>
