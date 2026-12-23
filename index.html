@@ -3,567 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1F3A">
 <title>جناح ترافل | تتبع الشحنات وحاسبة الأسعار</title>
 <style>
-  :root{
-    --navy:#0B1F3A;--navy2:#13315C;--blue:#2E8BC0;--gold:#C8A66B;
-    --bg:#F4F8FC;--card:#FFFFFF;--line:#D4E1EE;--ink:#18273B;--muted:#5D7088;
-    --ok:#0F766E;--warn:#B45309;--bad:#B91C1C;--wa:#25D366;
-  }
-  *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-  body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:40px}
-  header{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-  .brand strong{display:block;color:var(--navy);font-size:16px}
-  .brand span{display:block;color:var(--muted);font-size:11px}
-  .nav{display:flex;gap:6px;flex-wrap:wrap}
-  .btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-  .btn-navy{background:var(--navy);color:#fff}
-  .btn-blue{background:var(--blue);color:#fff}
-  .btn-gold{background:var(--gold);color:#0B1F3A}
-  .btn-ok{background:var(--ok);color:#fff}
-  .btn-bad{background:var(--bad);color:#fff}
-  .btn-wa{background:var(--wa);color:#fff}
-  .btn-outline{background:#fff;color:var(--navy);border:1px solid var(--line)}
-  .wrap{max-width:980px;margin:0 auto;padding:16px 14px}
-  .hero{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--blue));color:#fff;border-radius:16px;padding:20px;margin-bottom:16px}
-  .hero h1{margin:0 0 8px;font-size:21px}
-  .hero p{margin:0 0 14px;font-size:13px;color:#e4f0fa;line-height:1.6}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 4px 14px rgba(11,31,58,.05)}
-  .card h2{margin:0 0 12px;color:var(--navy);font-size:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
-  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
-  textarea{min-height:140px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .kpi{background:#EEF5FB;border:1px solid var(--line);border-radius:12px;padding:12px}
-  .kpi small{display:block;color:var(--muted);font-size:11px}
-  .kpi strong{font-size:18px;color:var(--navy)}
-  .notice{background:#EEF5FB;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}
-  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:var(--muted)}
-  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
-  .p-ok{background:#dcfce7;color:#166534}
-  .p-warn{background:#fef3c7;color:#92400e}
-  .p-info{background:#dbeafe;color:#1e40af}
-  .ev{border-right:3px solid var(--blue);background:#f8fbff;padding:8px 12px;margin-top:8px;border-radius:8px;font-size:13px}
-  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
-  th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right}
-  th{background:#EEF5FB;color:var(--navy)}
-  .hidden{display:none!important}
-  footer{max-width:980px;margin:24px auto 0;padding:14px;text-align:center;font-size:12px;color:var(--muted)}
-  @media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}}
+:root{--navy:#0B1F3A;--navy2:#13315C;--blue:#2E8BC0;--gold:#C8A66B;--bg:#F4F8FC;--card:#fff;--line:#D4E1EE;--ink:#18273B;--muted:#5D7088;--ok:#0F766E;--warn:#B45309;--bad:#B91C1C;--wa:#25D366}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:35px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand strong{display:block;color:var(--navy);font-size:16px}.brand span{display:block;color:var(--muted);font-size:11px}
+.nav,.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn-navy{background:var(--navy);color:#fff}.btn-blue{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}.btn-ok{background:var(--ok);color:#fff}.btn-bad{background:var(--bad);color:#fff}.btn-wa{background:var(--wa);color:#fff}.btn-outline{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.wrap{max-width:980px;margin:auto;padding:16px 14px}.hero{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--blue));color:#fff;border-radius:16px;padding:20px;margin-bottom:16px}
+.hero h1{margin:0 0 8px;font-size:21px}.hero p{margin:0 0 14px;font-size:13px;color:#e4f0fa;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 4px 14px rgba(11,31,58,.05)}
+.card h2{margin:0 0 12px;color:var(--navy);font-size:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9bc9e4;outline-offset:1px}
+textarea{min-height:140px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
+.kpi{background:#EEF5FB;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{font-size:18px;color:var(--navy)}
+.notice{background:#EEF5FB;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:var(--muted)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}.p-ok{background:#dcfce7;color:#166534}.p-warn{background:#fef3c7;color:#92400e}.p-info{background:#dbeafe;color:#1e40af}
+.ev{border-right:3px solid var(--blue);background:#f8fbff;padding:9px 12px;margin-top:8px;border-radius:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;min-width:570px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:middle}th{background:#EEF5FB;color:var(--navy)}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+footer{max-width:980px;margin:24px auto 0;padding:14px;text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}.hero{padding:17px}.card{padding:14px}header{position:relative}.nav .btn{padding:8px 10px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand">
-    <strong>جناح ترافل | JANAH TRAVEL</strong>
-    <span>عدن ⇄ صلالة ⇄ العالم</span>
-  </div>
+  <div class="brand"><strong>جناح ترافل | JANAH TRAVEL</strong><span>عدن ⇄ صلالة ⇄ العالم</span></div>
   <div class="nav">
-    <button class="btn btn-navy" onclick="goSec('sec-track')">التتبع</button>
-    <button class="btn btn-outline" onclick="goSec('sec-calc')">حاسبة الأسعار</button>
-    <button class="btn btn-gold" onclick="openAdmin()">لوحة الإدارة</button>
+    <button class="btn btn-navy" type="button" onclick="goSec('sec-track')">التتبع</button>
+    <button class="btn btn-outline" type="button" onclick="goSec('sec-calc')">حاسبة الأسعار</button>
+    <button class="btn btn-gold" type="button" onclick="openAdmin()">لوحة الإدارة</button>
     <a class="btn btn-wa" href="https://wa.me/967782326580" target="_blank" rel="noopener">واتساب</a>
   </div>
 </header>
-
 <div class="wrap">
-  <section class="hero">
-    <h1>شحن دولي موثوق وتتبّع لحظي لشحنتك</h1>
-    <p>تتبع شحنات الصادر والوارد بين اليمن وسلطنة عُمان وأكثر من 220 دولة، واحسب تكلفة شحنتك فوراً.</p>
-    <div class="row">
-      <button class="btn btn-blue" onclick="goSec('sec-track')">تتبع شحنة الآن</button>
-      <button class="btn btn-outline" onclick="goSec('sec-calc')">احسب تكلفة الشحن</button>
-      <span class="badge" id="sync-status">جاري الاتصال بالسحابة...</span>
-    </div>
-  </section>
-
-  <!-- 1. قسم تتبع الشحنات -->
-  <section class="card" id="sec-track">
-    <h2>تتبع الشحنات</h2>
-    <div class="row">
-      <div style="flex:1;min-width:200px">
-        <label for="track-input">رقم البوليصة / الشحنة</label>
-        <input id="track-input" placeholder="مثال: JNH-2026-101">
-      </div>
-      <button class="btn btn-navy" style="margin-top:18px" onclick="searchShipment()">بحث وتتبع</button>
-      <button class="btn btn-outline" style="margin-top:18px" onclick="document.getElementById('track-input').value='JNH-2026-101';searchShipment();">تجربة</button>
-    </div>
-    <div id="track-result" class="notice">أدخل رقم الشحنة للاطلاع على حالتها ومسارها الحالي.</div>
-  </section>
-
-  <!-- 2. قسم حاسبة الأسعار -->
-  <section class="card" id="sec-calc">
-    <h2>
-      <span>حاسبة الأسعار المعتمدة</span>
-      <span class="badge" id="dir-badge" style="background:var(--navy)">صادر: عدن/صلالة ← العالم</span>
-    </h2>
-    <div class="row" style="margin-bottom:12px">
-      <button id="m-out" class="btn btn-navy" onclick="setMode('out')">صادر (Outbound)</button>
-      <button id="m-in" class="btn btn-outline" onclick="setMode('in')">وارد (Inbound)</button>
-    </div>
+<section class="hero">
+  <h1>شحن دولي موثوق وتتبّع لشحنتك</h1>
+  <p>تتبع شحنات الصادر والوارد بين اليمن وسلطنة عُمان وأكثر من 220 دولة، واحسب تكلفة شحنتك بصورة تقديرية.</p>
+  <div class="row"><button class="btn btn-blue" type="button" onclick="goSec('sec-track')">تتبع شحنة الآن</button><button class="btn btn-outline" type="button" onclick="goSec('sec-calc')">احسب تكلفة الشحن</button><span class="badge" id="sync-status">جاري الاتصال بالسحابة...</span></div>
+</section>
+<section class="card" id="sec-track">
+  <h2>تتبع الشحنات</h2>
+  <div class="row">
+    <div style="flex:1;min-width:200px"><label for="track-input">رقم البوليصة / الشحنة</label><input id="track-input" autocomplete="off" placeholder="مثال: JNH-2026-101"></div>
+    <button class="btn btn-navy" style="margin-top:18px" type="button" onclick="searchShipment()">بحث وتتبع</button>
+  </div>
+  <div id="track-result" class="notice" aria-live="polite">أدخل رقم الشحنة للاطلاع على حالتها ومسارها الحالي.</div>
+</section>
+<section class="card" id="sec-calc">
+  <h2><span>حاسبة الأسعار التقديرية</span><span class="badge" id="dir-badge" style="background:var(--navy)">صادر: عدن/صلالة ← العالم</span></h2>
+  <div class="row" style="margin-bottom:12px"><button id="m-out" class="btn btn-navy" type="button" onclick="setMode('out')">صادر (Outbound)</button><button id="m-in" class="btn btn-outline" type="button" onclick="setMode('in')">وارد (Inbound)</button></div>
+  <div class="grid3">
+    <div><label id="lbl-zone" for="c-zone">الوجهة (صادر)</label><select id="c-zone" onchange="calcPrice()"></select></div>
+    <div><label for="c-w">الوزن الفعلي (كجم)</label><input id="c-w" type="number" step="0.25" min="0.25" value="2" oninput="calcPrice()"></div>
+    <div><label for="c-cur">عملة العرض</label><select id="c-cur" onchange="calcPrice()"><option value="USD">دولار (USD)</option><option value="SAR">ريال سعودي (SAR)</option><option value="OMR">ريال عُماني (OMR)</option><option value="YER">ريال يمني (YER)</option></select></div>
+  </div>
+  <div class="grid3" style="margin-top:10px"><div><label for="c-l">الطول (سم)</label><input id="c-l" type="number" min="0" value="0" oninput="calcPrice()"></div><div><label for="c-wi">العرض (سم)</label><input id="c-wi" type="number" min="0" value="0" oninput="calcPrice()"></div><div><label for="c-h">الارتفاع (سم)</label><input id="c-h" type="number" min="0" value="0" oninput="calcPrice()"></div></div>
+  <div class="grid2" style="margin-top:12px"><div class="kpi"><small>الوزن المعتمد (الأعلى بين الفعلي والحجمي)</small><strong id="out-w">2.00 كجم</strong></div><div class="kpi"><small>الإجمالي التقديري</small><strong id="out-t">—</strong></div></div>
+  <p class="muted">الحساب تقديري وفق التعرفة المدخلة، وقد تختلف الفاتورة النهائية حسب شركة النقل والوقود والرسوم والوزن المعتمد لديها.</p>
+  <div class="row"><a id="wa-quote" class="btn btn-wa" target="_blank" rel="noopener">طلب تأكيد السعر عبر واتساب</a></div>
+</section>
+<section class="card hidden" id="sec-admin">
+  <h2><span>إدارة الشحنات والأسعار</span><button class="btn btn-bad" type="button" onclick="closeAdmin()">تسجيل الخروج</button></h2>
+  <div id="admin-login" class="notice">
+    <strong>دخول الموظف المسؤول</strong>
+    <p class="muted">استخدم حساب Firebase Authentication الذي أنشأه المسؤول مسبقاً. لا يوجد تسجيل حسابات من هذه الصفحة.</p>
+    <div class="grid2"><div><label for="admin-email">البريد الإلكتروني</label><input id="admin-email" type="email" autocomplete="username"></div><div><label for="admin-password">كلمة المرور</label><input id="admin-password" type="password" autocomplete="current-password"></div></div>
+    <div class="admin-tools"><button class="btn btn-navy" type="button" onclick="adminLogin()">تسجيل الدخول</button></div>
+    <div id="login-message" class="muted" aria-live="polite"></div>
+  </div>
+  <div id="admin-panel" class="hidden">
+    <div class="notice"><span id="admin-user-label"></span> — صلاحية الإدارة تعتمد أيضاً على قواعد Firestore في وحدة التحكم.</div>
+    <h3 style="color:var(--navy)">بيانات الشحنة</h3>
     <div class="grid3">
-      <div>
-        <label id="lbl-zone" for="c-zone">الوجهة (صادر)</label>
-        <select id="c-zone" onchange="calcPrice()"></select>
-      </div>
-      <div>
-        <label for="c-w">الوزن الفعلي (كجم)</label>
-        <input id="c-w" type="number" step="0.25" min="0.25" value="2" oninput="calcPrice()">
-      </div>
-      <div>
-        <label for="c-cur">عملة العرض</label>
-        <select id="c-cur" onchange="calcPrice()">
-          <option value="USD">دولار (USD)</option>
-          <option value="SAR">ريال سعودي (SAR)</option>
-          <option value="OMR">ريال عُماني (OMR)</option>
-          <option value="YER">ريال يمني (YER)</option>
-        </select>
-      </div>
+      <div><label for="a-code">رقم الشحنة</label><input id="a-code" placeholder="JNH-2026-205"></div>
+      <div><label for="a-dir">المسار</label><select id="a-dir"><option value="out">صادر (Outbound)</option><option value="in">وارد (Inbound)</option></select></div>
+      <div><label for="a-status">الحالة</label><select id="a-status"><option value="تم الاستلام">تم الاستلام</option><option value="قيد الشحن">قيد الشحن</option><option value="تخليص جمركي">تخليص جمركي</option><option value="جاهزة للاستلام">جاهزة للاستلام</option><option value="تم التسليم">تم التسليم</option></select></div>
     </div>
-    <div class="grid3" style="margin-top:10px">
-      <div><label>الطول (سم)</label><input id="c-l" type="number" min="0" value="0" oninput="calcPrice()"></div>
-      <div><label>العرض (سم)</label><input id="c-wi" type="number" min="0" value="0" oninput="calcPrice()"></div>
-      <div><label>الارتفاع (سم)</label><input id="c-h" type="number" min="0" value="0" oninput="calcPrice()"></div>
-    </div>
-    <div class="grid2" style="margin-top:12px">
-      <div class="kpi"><small>الوزن المعتمد</small><strong id="out-w">2.00 كجم</strong></div>
-      <div class="kpi"><small>الإجمالي التقديري</small><strong id="out-t">$0.00</strong></div>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <a id="wa-quote" class="btn btn-wa" target="_blank" rel="noopener">حجز عبر واتساب</a>
-    </div>
-  </section>
-
-  <!-- 3. لوحة الإدارة (محمية برمز 2026) -->
-  <section class="card hidden" id="sec-admin">
-    <h2>
-      <span>إدارة الشحنات والأسعار</span>
-      <button class="btn btn-bad" onclick="closeAdmin()">إغلاق الإدارة</button>
-    </h2>
-
-    <div class="grid3">
-      <div><label>رقم الشحنة</label><input id="a-code" placeholder="JNH-2026-205"></div>
-      <div>
-        <label>المسار</label>
-        <select id="a-dir"><option value="out">صادر (Outbound)</option><option value="in">وارد (Inbound)</option></select>
-      </div>
-      <div>
-        <label>الحالة</label>
-        <select id="a-status">
-          <option value="تم الاستلام">تم الاستلام</option>
-          <option value="قيد الشحن">قيد الشحن</option>
-          <option value="تخليص جمركي">تخليص جمركي</option>
-          <option value="تم التسليم">تم التسليم</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid2" style="margin-top:10px">
-      <div><label>المرسل</label><input id="a-sender" placeholder="جناح ترافل - عدن"></div>
-      <div><label>المستلم والوجهة</label><input id="a-receiver" placeholder="اسم العميل - الدولة"></div>
-    </div>
-    <div class="grid2" style="margin-top:10px">
-      <div><label>الوزن (كجم)</label><input id="a-weight" type="number" step="0.1" value="2"></div>
-      <div><label>ملاحظة خط السير</label><input id="a-note" placeholder="مثال: وصلت إلى صلالة"></div>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <button class="btn btn-ok" onclick="saveShipment()">حفظ ورفع للسحابة</button>
-      <button class="btn btn-outline" onclick="clearForm()">تفريغ</button>
-    </div>
-
-    <div style="overflow:auto">
-      <table>
-        <thead>
-          <tr><th>الرقم</th><th>المسار</th><th>المستلم</th><th>الحالة</th><th>تحكم</th></tr>
-        </thead>
-        <tbody id="admin-rows"></tbody>
-      </table>
-    </div>
-
+    <div class="grid2" style="margin-top:10px"><div><label for="a-sender">المرسل</label><input id="a-sender" placeholder="جناح ترافل - عدن"></div><div><label for="a-receiver">المستلم والوجهة</label><input id="a-receiver" placeholder="اسم العميل - الدولة"></div></div>
+    <div class="grid2" style="margin-top:10px"><div><label for="a-weight">الوزن (كجم)</label><input id="a-weight" type="number" min="0.01" step="0.1" value="2"></div><div><label for="a-note">تحديث خط السير / الملاحظة</label><input id="a-note" placeholder="مثال: وصلت إلى مركز صلالة"></div></div>
+    <div class="admin-tools"><button class="btn btn-ok" type="button" onclick="saveShipment()">حفظ تحديث الشحنة</button><button class="btn btn-outline" type="button" onclick="clearForm()">تفريغ النموذج</button><button class="btn btn-outline" type="button" onclick="syncCloud()">مزامنة الآن</button></div>
+    <div style="overflow:auto"><table><thead><tr><th>الرقم</th><th>المسار</th><th>المستلم</th><th>الحالة</th><th>تحكم</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
     <hr style="margin:22px 0;border:0;border-top:1px solid var(--line)">
-
-    <h3 style="margin:0 0 10px;color:var(--navy)">تعديل جداول الصادر والوارد والصرف (JSON)</h3>
-    <div class="grid3">
-      <div><label>معامل وقود الصادر الداخلي (%)</label><input id="r-fuel" type="number" step="0.5" value="15"></div>
-      <div><label>1 USD بالريال السعودي</label><input id="r-sar" type="number" step="0.01" value="3.75"></div>
-      <div><label>1 OMR بالدولار</label><input id="r-omr" type="number" step="0.01" value="2.60"></div>
-    </div>
-    <div class="grid2" style="margin-top:10px">
-      <div>
-        <label>جدول الصادر (Outbound Zones)</label>
-        <textarea id="r-out-json"></textarea>
-      </div>
-      <div>
-        <label>جدول الوارد (Inbound Zones)</label>
-        <textarea id="r-in-json"></textarea>
-      </div>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn btn-navy" onclick="saveTariffs()">حفظ الأسعار ورفعها للسحابة</button>
-      <button class="btn btn-outline" onclick="resetTariffsDefault()">استعادة الافتراضي</button>
-    </div>
-  </section>
+    <h3 style="margin:0 0 10px;color:var(--navy)">إعدادات التعرفة والعملات</h3>
+    <div class="grid3"><div><label for="r-fuel">معامل وقود الصادر (%)</label><input id="r-fuel" type="number" min="0" max="200" step="0.5" value="15"></div><div><label for="r-sar">1 USD بالريال السعودي</label><input id="r-sar" type="number" min="0.0001" step="0.01" value="3.75"></div><div><label for="r-omr">1 OMR بالدولار</label><input id="r-omr" type="number" min="0.0001" step="0.01" value="2.60"></div></div>
+    <div class="grid2" style="margin-top:10px"><div><label for="r-out-json">جدول الصادر (JSON)</label><textarea id="r-out-json" spellcheck="false"></textarea></div><div><label for="r-in-json">جدول الوارد (JSON)</label><textarea id="r-in-json" spellcheck="false"></textarea></div></div>
+    <div class="admin-tools"><button class="btn btn-navy" type="button" onclick="saveTariffs()">حفظ الأسعار للسحابة</button><button class="btn btn-outline" type="button" onclick="resetTariffsDefault()">استعادة الافتراضي</button></div>
+  </div>
+</section>
 </div>
-
-<footer>
-  © 2026 جناح ترافل للسفريات والشحن الدولي • +967782326580
-</footer>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAAwXxc47HIHBrApXibi9GAeeal5JYJzBk",
-    authDomain: "janah-travel-tracking.firebaseapp.com",
-    projectId: "janah-travel-tracking",
-    storageBucket: "janah-travel-tracking.firebasestorage.app",
-    messagingSenderId: "164523786819",
-    appId: "1:164523786819:web:682c2c62b82273cdc08af6",
-    measurementId: "G-CMC9H478VJ"
-  };
-
-  const ADMIN_PIN = "2026";
-  const WA = "967782326580";
-  const LOCAL_SHIPS = "janah_shipments_v2";
-  const LOCAL_TARIFFS = "janah_tariffs_v4";
-
-  const DEFAULT_TARIFFS = {
-    fuel: 15,
-    sar: 3.75,
-    omr: 2.60,
-    yer: 530,
-    outbound: [
-      { id:"gcc_ae", name:"الإمارات (صادر)", cur:"SAR", base:85, perKg:24 },
-      { id:"gcc_sa", name:"السعودية (صادر)", cur:"SAR", base:95, perKg:24 },
-      { id:"gcc_kw", name:"الكويت (صادر)", cur:"SAR", base:95, perKg:24 },
-      { id:"gcc_bh", name:"البحرين (صادر)", cur:"SAR", base:90, perKg:24 },
-      { id:"gcc_qa", name:"قطر (صادر)", cur:"SAR", base:90, perKg:24 },
-      { id:"z1", name:"مصر / الأردن / الشام / الهند (Zone 1)", cur:"USD", base:26, perKg:11 },
-      { id:"z2", name:"تركيا / باكستان / سريلانكا (Zone 2)", cur:"USD", base:30, perKg:12 },
-      { id:"z3", name:"أوروبا / بريطانيا / الصين / أستراليا (Zone 3)", cur:"USD", base:37, perKg:14 },
-      { id:"z4_us", name:"الولايات المتحدة (Zone 4)", cur:"USD", base:50.5, perKg:17.6 },
-      { id:"z5_ca", name:"كندا / نيوزيلندا (Zone 5)", cur:"USD", base:54, perKg:18.5 },
-      { id:"z6", name:"أمريكا اللاتينية / دول بعيدة (Zone 6)", cur:"USD", base:58, perKg:21 },
-      { id:"z7", name:"جزر ومناطق نائية (Zone 7)", cur:"USD", base:65, perKg:23 }
-    ],
-    inbound: [
-      { id:"uae", name:"الإمارات (وارد)", cur:"OMR", base:4.55, perHalf:0.75 },
-      { id:"iz1", name:"الخليج والشرق الأوسط (وارد Zone 1)", cur:"OMR", base:6.6, perHalf:1.1 },
-      { id:"iz2", name:"الهند / الصين / لبنان (وارد Zone 2)", cur:"OMR", base:8.6, perHalf:1.5 },
-      { id:"iz3", name:"ألمانيا / إيطاليا / تركيا (وارد Zone 3)", cur:"OMR", base:10.7, perHalf:1.9 },
-      { id:"iz4", name:"أمريكا / بريطانيا / فرنسا (وارد Zone 4)", cur:"OMR", base:12.9, perHalf:2.4 },
-      { id:"iz5", name:"السويد / النرويج / العراق (وارد Zone 5)", cur:"OMR", base:16.4, perHalf:3.0 },
-      { id:"iz6", name:"سويسرا / كرواتيا (وارد Zone 6)", cur:"OMR", base:18.2, perHalf:3.3 },
-      { id:"iz7", name:"البرازيل / الأرجنتين / المكسيك (وارد Zone 7)", cur:"OMR", base:24.3, perHalf:4.5 }
-    ]
-  };
-
-  let tariffs = structuredClone(DEFAULT_TARIFFS);
-  let activeDirection = "out";
-  let shipments = [
-    {
-      code:"JNH-2026-101", dir:"out", status:"قيد الشحن",
-      sender:"جناح ترافل - عدن", receiver:"أحمد المنصور - مسقط", weight:4.5,
-      events:[{ time:"2026-12-22 10:00", state:"تم الاستلام", note:"استلام الطرد في عدن وترحيله إلى صلالة" }]
-    }
-  ];
-
-  let db = null;
-  const badge = document.getElementById("sync-status");
-  try {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-  } catch (e) {
-    badge.textContent = "وضع محلي فقط";
-    badge.style.background = "#B91C1C";
-  }
-
-  function loadLocal() {
-    try {
-      const s = JSON.parse(localStorage.getItem(LOCAL_SHIPS) || "[]");
-      if (Array.isArray(s) && s.length) shipments = s;
-    } catch {}
-    try {
-      const t = JSON.parse(localStorage.getItem(LOCAL_TARIFFS) || "null");
-      if (t && Array.isArray(t.outbound) && Array.isArray(t.inbound)) {
-        tariffs = { ...DEFAULT_TARIFFS, ...t };
-      }
-    } catch {}
-  }
-
-  function fillTariffInputs() {
-    document.getElementById("r-fuel").value = tariffs.fuel;
-    document.getElementById("r-sar").value = tariffs.sar;
-    document.getElementById("r-omr").value = tariffs.omr;
-    document.getElementById("r-out-json").value = JSON.stringify(tariffs.outbound, null, 2);
-    document.getElementById("r-in-json").value = JSON.stringify(tariffs.inbound, null, 2);
-  }
-
-  async function syncCloud() {
-    if (!db) return;
-    try {
-      const snap = await getDocs(collection(db, "shipments"));
-      const cloudList = [];
-      snap.forEach(d => cloudList.push(d.data()));
-      if (cloudList.length) {
-        shipments = cloudList;
-        localStorage.setItem(LOCAL_SHIPS, JSON.stringify(shipments));
-      }
-
-      const tSnap = await getDoc(doc(db, "config", "tariffs"));
-      if (tSnap.exists()) {
-        const t = tSnap.data();
-        if (Array.isArray(t.outbound) && Array.isArray(t.inbound)) {
-          tariffs = { ...DEFAULT_TARIFFS, ...t };
-          localStorage.setItem(LOCAL_TARIFFS, JSON.stringify(tariffs));
-          window.setMode(activeDirection);
-          fillTariffInputs();
-        }
-      }
-
-      badge.textContent = "متصل بالسحابة ✓";
-      badge.style.background = "#0F766E";
-      renderTable();
-    } catch (e) {
-      badge.textContent = "خطأ اتصال بـ Firestore";
-      badge.style.background = "#B91C1C";
-    }
-  }
-
-  window.goSec = function(id) {
-    document.getElementById(id).scrollIntoView({ behavior:"smooth" });
-  };
-
-  window.openAdmin = function() {
-    const pin = prompt("أدخل رمز الإدارة:");
-    if (pin === ADMIN_PIN) {
-      document.getElementById("sec-admin").classList.remove("hidden");
-      fillTariffInputs();
-      renderTable();
-      window.goSec("sec-admin");
-    } else if (pin !== null) {
-      alert("رمز الدخول غير صحيح.");
-    }
-  };
-
-  window.closeAdmin = function() {
-    document.getElementById("sec-admin").classList.add("hidden");
-  };
-
-  window.setMode = function(dir) {
-    activeDirection = dir === "in" ? "in" : "out";
-    const isInbound = activeDirection === "in";
-
-    document.getElementById("m-out").className = !isInbound ? "btn btn-navy" : "btn btn-outline";
-    document.getElementById("m-in").className = isInbound ? "btn btn-navy" : "btn btn-outline";
-
-    const dirBadge = document.getElementById("dir-badge");
-    dirBadge.textContent = isInbound ? "وارد: العالم ← صلالة/عدن" : "صادر: عدن/صلالة ← العالم";
-    dirBadge.style.background = isInbound ? "var(--ok)" : "var(--navy)";
-
-    document.getElementById("lbl-zone").textContent = isInbound ? "بلد المنشأ (وارد)" : "الوجهة (صادر)";
-
-    const sel = document.getElementById("c-zone");
-    const list = isInbound ? tariffs.inbound : tariffs.outbound;
-    sel.innerHTML = list.map(z => `<option value="${z.id}">${z.name}</option>`).join("");
-    window.calcPrice();
-  };
-
-  function toUSD(val, cur) {
-    if (cur === "SAR") return val / tariffs.sar;
-    if (cur === "OMR") return val * tariffs.omr;
-    if (cur === "YER") return val / tariffs.yer;
-    return val;
-  }
-  function fromUSD(usd, cur) {
-    if (cur === "SAR") return usd * tariffs.sar;
-    if (cur === "OMR") return usd / tariffs.omr;
-    if (cur === "YER") return usd * tariffs.yer;
-    return usd;
-  }
-
-  window.calcPrice = function() {
-    const w = Math.max(0.25, parseFloat(document.getElementById("c-w").value) || 0.5);
-    const L = parseFloat(document.getElementById("c-l").value) || 0;
-    const W = parseFloat(document.getElementById("c-wi").value) || 0;
-    const H = parseFloat(document.getElementById("c-h").value) || 0;
-    const vol = (L > 0 && W > 0 && H > 0) ? (L * W * H) / 5000 : 0;
-    const cw = Math.max(w, vol);
-    const cur = document.getElementById("c-cur").value;
-    const zoneId = document.getElementById("c-zone").value;
-
-    let usd = 0, dirLabel = "";
-
-    if (activeDirection === "out") {
-      const z = tariffs.outbound.find(x => x.id === zoneId) || tariffs.outbound[0];
-      const base = (z.base + Math.max(0, Math.ceil(cw) - 1) * z.perKg) * (1 + tariffs.fuel / 100);
-      usd = toUSD(base, z.cur);
-      dirLabel = "صادر";
-    } else {
-      const z = tariffs.inbound.find(x => x.id === zoneId) || tariffs.inbound[0];
-      const omr = z.base + Math.max(0, Math.ceil((cw - 0.5) / 0.5)) * z.perHalf;
-      usd = toUSD(omr, "OMR");
-      dirLabel = "وارد";
-    }
-
-    const total = fromUSD(usd, cur);
-    const fmt = cur === "YER" ? Math.round(total).toLocaleString() + " YER" : total.toFixed(2) + " " + cur;
-    document.getElementById("out-w").textContent = cw.toFixed(2) + " كجم";
-    document.getElementById("out-t").textContent = fmt;
-
-    const zoneName = document.getElementById("c-zone").selectedOptions[0]?.textContent || "";
-    const msg = `مرحباً جناح ترافل، طلب عرض سعر (${dirLabel}) - ${zoneName} - الوزن: ${cw.toFixed(2)} كجم - التقدير: ${fmt}`;
-    document.getElementById("wa-quote").href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  };
-
-  function cleanJsonInput(raw) {
-    return raw
-      .replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, "")
-      .replace(/[“”]/g, '"')
-      .replace(/[‘’]/g, "'");
-  }
-
-  window.saveTariffs = async function() {
-    try {
-      const outRaw = cleanJsonInput(document.getElementById("r-out-json").value);
-      const inRaw = cleanJsonInput(document.getElementById("r-in-json").value);
-      const outbound = JSON.parse(outRaw);
-      const inbound = JSON.parse(inRaw);
-      if (!Array.isArray(outbound) || !outbound.length || !Array.isArray(inbound) || !inbound.length) {
-        alert("تأكد أن جداول الصادر والوارد مصفوفات JSON غير فارغة.");
-        return;
-      }
-      tariffs = {
-        ...tariffs,
-        fuel: parseFloat(document.getElementById("r-fuel").value) || 15,
-        sar: parseFloat(document.getElementById("r-sar").value) || 3.75,
-        omr: parseFloat(document.getElementById("r-omr").value) || 2.60,
-        outbound,
-        inbound
-      };
-      localStorage.setItem(LOCAL_TARIFFS, JSON.stringify(tariffs));
-      window.setMode(activeDirection);
-      if (db) {
-        await setDoc(doc(db, "config", "tariffs"), tariffs);
-      }
-      alert("تم حفظ جداول الصادر والوارد وتحديثها في السحابة ✓");
-    } catch (e) {
-      alert("صيغة JSON غير صحيحة: " + (e && e.message ? e.message : "راجع الفواصل وعلامات التنصيص."));
-    }
-  };
-
-  window.resetTariffsDefault = async function() {
-    if (!confirm("استعادة جداول الأسعار الافتراضية؟")) return;
-    tariffs = structuredClone(DEFAULT_TARIFFS);
-    localStorage.setItem(LOCAL_TARIFFS, JSON.stringify(tariffs));
-    fillTariffInputs();
-    window.setMode(activeDirection);
-    if (db) {
-      try { await setDoc(doc(db, "config", "tariffs"), tariffs); } catch {}
-    }
-  };
-
-  function pill(st) {
-    if (st.includes("تسليم")) return `<span class="pill p-ok">${st}</span>`;
-    if (st.includes("جمرك")) return `<span class="pill p-warn">${st}</span>`;
-    return `<span class="pill p-info">${st}</span>`;
-  }
-
-  window.searchShipment = async function() {
-    await syncCloud();
-    const code = document.getElementById("track-input").value.trim().toUpperCase();
-    const box = document.getElementById("track-result");
-    if (!code) { box.textContent = "الرجاء إدخال رقم الشحنة."; return; }
-    const s = shipments.find(x => (x.code || "").toUpperCase() === code);
-    if (!s) { box.innerHTML = `لم يتم العثور على شحنة برقم <strong>${code}</strong>.`; return; }
-    const evs = (s.events || []).map(e => `<div class="ev"><strong>${e.state}</strong> (${e.time})<br>${e.note || ""}</div>`).join("");
-    box.innerHTML = `<strong>${s.code}</strong> — ${pill(s.status)}<br>المرسل: ${s.sender} | المستلم: ${s.receiver} | الوزن: ${s.weight} كجم${evs}`;
-  };
-
-  window.saveShipment = async function() {
-    const code = document.getElementById("a-code").value.trim().toUpperCase();
-    if (!code) { alert("أدخل رقم الشحنة"); return; }
-    const status = document.getElementById("a-status").value;
-    const note = document.getElementById("a-note").value.trim() || ("تحديث الحالة: " + status);
-    const now = new Date().toISOString().slice(0, 16).replace("T", " ");
-    const idx = shipments.findIndex(x => (x.code || "").toUpperCase() === code);
-    const oldEvs = idx >= 0 ? (shipments[idx].events || []) : [];
-
-    const item = {
-      code,
-      dir: document.getElementById("a-dir").value,
-      status,
-      sender: document.getElementById("a-sender").value.trim() || "جناح ترافل",
-      receiver: document.getElementById("a-receiver").value.trim() || "عميل",
-      weight: parseFloat(document.getElementById("a-weight").value) || 1,
-      events: [{ time: now, state: status, note }, ...oldEvs]
-    };
-
-    if (idx >= 0) shipments[idx] = item; else shipments.unshift(item);
-    localStorage.setItem(LOCAL_SHIPS, JSON.stringify(shipments));
-    renderTable();
-
-    if (db) {
-      try {
-        await setDoc(doc(db, "shipments", code), item);
-        alert("تم حفظ الشحنة ورفعها للسحابة بنجاح ✓");
-      } catch (e) {
-        alert("تم الحفظ محلياً فقط، تأكد من قواعد Firestore.");
-      }
-    } else {
-      alert("تم الحفظ محلياً.");
-    }
-  };
-
-  window.editRow = function(code) {
-    const s = shipments.find(x => x.code === code);
-    if (!s) return;
-    document.getElementById("a-code").value = s.code;
-    document.getElementById("a-dir").value = s.dir;
-    document.getElementById("a-status").value = s.status;
-    document.getElementById("a-sender").value = s.sender;
-    document.getElementById("a-receiver").value = s.receiver;
-    document.getElementById("a-weight").value = s.weight;
-    document.getElementById("a-note").value = "";
-  };
-
-  window.delRow = async function(code) {
-    if (!confirm("حذف الشحنة " + code + "؟")) return;
-    shipments = shipments.filter(x => x.code !== code);
-    localStorage.setItem(LOCAL_SHIPS, JSON.stringify(shipments));
-    renderTable();
-    if (db) {
-      try { await deleteDoc(doc(db, "shipments", code)); } catch {}
-    }
-  };
-
-  window.clearForm = function() {
-    ["a-code","a-sender","a-receiver","a-note"].forEach(id => document.getElementById(id).value = "");
-    document.getElementById("a-weight").value = "1";
-  };
-
-  function renderTable() {
-    document.getElementById("admin-rows").innerHTML = shipments.map(s => `
-      <tr>
-        <td><strong>${s.code}</strong></td>
-        <td>${s.dir === "in" ? "وارد" : "صادر"}</td>
-        <td>${s.receiver}</td>
-        <td>${pill(s.status)}</td>
-        <td>
-          <button class="btn btn-outline" style="padding:4px 8px" onclick="editRow('${s.code}')">تعديل</button>
-          <button class="btn btn-bad" style="padding:4px 8px" onclick="delRow('${s.code}')">حذف</button>
-        </td>
-      </tr>
-    `).join("");
-  }
-
-  loadLocal();
-  window.setMode("out");
-  renderTable();
-  syncCloud();
-</script>
-</body>
-</html>
+<footer>© 2026 جناح ترافل للسفريات والشحن الدولي • +967782326580</footer>
