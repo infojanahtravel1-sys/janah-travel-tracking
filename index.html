@@ -34,7 +34,7 @@
   .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
   input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
-  textarea{min-height:130px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
+  textarea{min-height:140px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .kpi{background:#EEF5FB;border:1px solid var(--line);border-radius:12px;padding:12px}
   .kpi small{display:block;color:var(--muted);font-size:11px}
@@ -128,12 +128,10 @@
       <div><label>العرض (سم)</label><input id="c-wi" type="number" min="0" value="0" oninput="calcPrice()"></div>
       <div><label>الارتفاع (سم)</label><input id="c-h" type="number" min="0" value="0" oninput="calcPrice()"></div>
     </div>
-    <div class="grid3" style="margin-top:12px">
+    <div class="grid2" style="margin-top:12px">
       <div class="kpi"><small>الوزن المعتمد</small><strong id="out-w">2.00 كجم</strong></div>
-      <div class="kpi"><small>الوقود</small><strong id="out-f">15% وقود</strong></div>
       <div class="kpi"><small>الإجمالي التقديري</small><strong id="out-t">$0.00</strong></div>
     </div>
-    <div id="calc-note" class="notice"></div>
     <div class="row" style="margin-top:12px">
       <a id="wa-quote" class="btn btn-wa" target="_blank" rel="noopener">حجز عبر واتساب</a>
     </div>
@@ -188,7 +186,7 @@
 
     <h3 style="margin:0 0 10px;color:var(--navy)">تعديل جداول الصادر والوارد والصرف (JSON)</h3>
     <div class="grid3">
-      <div><label>نسبة وقود الصادر (%)</label><input id="r-fuel" type="number" step="0.5" value="15"></div>
+      <div><label>معامل وقود الصادر الداخلي (%)</label><input id="r-fuel" type="number" step="0.5" value="15"></div>
       <div><label>1 USD بالريال السعودي</label><input id="r-sar" type="number" step="0.01" value="3.75"></div>
       <div><label>1 OMR بالدولار</label><input id="r-omr" type="number" step="0.01" value="2.60"></div>
     </div>
@@ -230,7 +228,7 @@
   const ADMIN_PIN = "2026";
   const WA = "967782326580";
   const LOCAL_SHIPS = "janah_shipments_v2";
-  const LOCAL_TARIFFS = "janah_tariffs_v1";
+  const LOCAL_TARIFFS = "janah_tariffs_v2";
 
   const DEFAULT_TARIFFS = {
     fuel: 15,
@@ -238,18 +236,28 @@
     omr: 2.60,
     yer: 530,
     outbound: [
-      { id:"gcc", name:"دول الخليج (GCC)", cur:"SAR", base:48, perKg:14 },
-      { id:"z1", name:"الأردن / مصر / الشام", cur:"USD", base:18, perKg:7.5 },
-      { id:"z2", name:"تركيا / أوروبا القريبة", cur:"USD", base:22, perKg:8.5 },
-      { id:"z3", name:"أوروبا / بريطانيا", cur:"USD", base:24, perKg:9.5 },
-      { id:"z4", name:"أمريكا / كندا", cur:"USD", base:26, perKg:10.5 },
-      { id:"z5", name:"آسيا / الصين / الهند", cur:"USD", base:21, perKg:8 }
+      { id:"gcc_ae", name:"الإمارات (صادر)", cur:"SAR", base:85, perKg:24 },
+      { id:"gcc_sa", name:"السعودية (صادر)", cur:"SAR", base:95, perKg:24 },
+      { id:"gcc_kw", name:"الكويت (صادر)", cur:"SAR", base:95, perKg:24 },
+      { id:"gcc_bh", name:"البحرين (صادر)", cur:"SAR", base:90, perKg:24 },
+      { id:"gcc_qa", name:"قطر (صادر)", cur:"SAR", base:90, perKg:24 },
+      { id:"z1", name:"مصر / الأردن / الشام / الهند (Zone 1)", cur:"USD", base:26, perKg:11 },
+      { id:"z2", name:"تركيا / باكستان / سريلانكا (Zone 2)", cur:"USD", base:30, perKg:12 },
+      { id:"z3", name:"أوروبا / بريطانيا / الصين / أستراليا (Zone 3)", cur:"USD", base:37, perKg:14 },
+      { id:"z4_us", name:"الولايات المتحدة (Zone 4)", cur:"USD", base:50.5, perKg:17.6 },
+      { id:"z5_ca", name:"كندا / نيوزيلندا (Zone 5)", cur:"USD", base:54, perKg:18.5 },
+      { id:"z6", name:"أمريكا اللاتينية / دول بعيدة (Zone 6)", cur:"USD", base:58, perKg:21 },
+      { id:"z7", name:"جزر ومناطق نائية (Zone 7)", cur:"USD", base:65, perKg:23 }
     ],
     inbound: [
-      { id:"uae", name:"الإمارات (شامل الوقود)", cur:"OMR", base:6.5, perHalf:1.6 },
-      { id:"iz1", name:"الخليج والشرق الأوسط", cur:"OMR", base:7.5, perHalf:1.8 },
-      { id:"iz2", name:"أوروبا وبريطانيا", cur:"OMR", base:9.5, perHalf:2.3 },
-      { id:"iz3", name:"آسيا والصين", cur:"OMR", base:8.5, perHalf:2.1 }
+      { id:"uae", name:"الإمارات (وارد)", cur:"OMR", base:4.2, perHalf:0.9 },
+      { id:"iz1", name:"الخليج والشرق الأوسط (وارد Zone 1)", cur:"OMR", base:5.5, perHalf:1.2 },
+      { id:"iz2", name:"الهند / الصين / لبنان (وارد Zone 2)", cur:"OMR", base:7.2, perHalf:1.5 },
+      { id:"iz3", name:"ألمانيا / إيطاليا / تركيا (وارد Zone 3)", cur:"OMR", base:9.2, perHalf:1.9 },
+      { id:"iz4", name:"أمريكا / بريطانيا / فرنسا (وارد Zone 4)", cur:"OMR", base:11.5, perHalf:2.4 },
+      { id:"iz5", name:"السويد / النرويج / العراق (وارد Zone 5)", cur:"OMR", base:14.5, perHalf:3.0 },
+      { id:"iz6", name:"سويسرا / كرواتيا (وارد Zone 6)", cur:"OMR", base:16.5, perHalf:3.4 },
+      { id:"iz7", name:"البرازيل / الأرجنتين / المكسيك (وارد Zone 7)", cur:"OMR", base:19.5, perHalf:4.0 }
     ]
   };
 
@@ -387,40 +395,43 @@
     const cur = document.getElementById("c-cur").value;
     const zoneId = document.getElementById("c-zone").value;
 
-    let usd = 0, fuelTxt = "", dirLabel = "", noteTxt = "";
+    let usd = 0, dirLabel = "";
 
     if (activeDirection === "out") {
       const z = tariffs.outbound.find(x => x.id === zoneId) || tariffs.outbound[0];
       const base = (z.base + Math.max(0, Math.ceil(cw) - 1) * z.perKg) * (1 + tariffs.fuel / 100);
       usd = toUSD(base, z.cur);
-      fuelTxt = tariffs.fuel + "% وقود";
-      dirLabel = "صادر (Outbound)";
-      noteTxt = `صادر (${z.name}): أساس ${z.base} ${z.cur} + ${z.perKg}/كجم إضافي + وقود ${tariffs.fuel}%.`;
+      dirLabel = "صادر";
     } else {
       const z = tariffs.inbound.find(x => x.id === zoneId) || tariffs.inbound[0];
       const omr = z.base + Math.max(0, Math.ceil((cw - 0.5) / 0.5)) * z.perHalf;
       usd = toUSD(omr, "OMR");
-      fuelTxt = "شامل الوقود (0%)";
-      dirLabel = "وارد (Inbound)";
-      noteTxt = `وارد (${z.name}): أساس ${z.base} OMR + ${z.perHalf} لكل 0.5 كجم (شامل الوقود).`;
+      dirLabel = "وارد";
     }
 
     const total = fromUSD(usd, cur);
     const fmt = cur === "YER" ? Math.round(total).toLocaleString() + " YER" : total.toFixed(2) + " " + cur;
     document.getElementById("out-w").textContent = cw.toFixed(2) + " كجم";
-    document.getElementById("out-f").textContent = fuelTxt;
     document.getElementById("out-t").textContent = fmt;
-    document.getElementById("calc-note").textContent = noteTxt;
 
     const zoneName = document.getElementById("c-zone").selectedOptions[0]?.textContent || "";
     const msg = `مرحباً جناح ترافل، طلب عرض سعر (${dirLabel}) - ${zoneName} - الوزن: ${cw.toFixed(2)} كجم - التقدير: ${fmt}`;
     document.getElementById("wa-quote").href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   };
 
+  function cleanJsonInput(raw) {
+    return raw
+      .replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, "")
+      .replace(/[“”]/g, '"')
+      .replace(/[‘’]/g, "'");
+  }
+
   window.saveTariffs = async function() {
     try {
-      const outbound = JSON.parse(document.getElementById("r-out-json").value);
-      const inbound = JSON.parse(document.getElementById("r-in-json").value);
+      const outRaw = cleanJsonInput(document.getElementById("r-out-json").value);
+      const inRaw = cleanJsonInput(document.getElementById("r-in-json").value);
+      const outbound = JSON.parse(outRaw);
+      const inbound = JSON.parse(inRaw);
       if (!Array.isArray(outbound) || !outbound.length || !Array.isArray(inbound) || !inbound.length) {
         alert("تأكد أن جداول الصادر والوارد مصفوفات JSON غير فارغة.");
         return;
@@ -440,7 +451,7 @@
       }
       alert("تم حفظ جداول الصادر والوارد وتحديثها في السحابة ✓");
     } catch (e) {
-      alert("صيغة JSON غير صحيحة، راجع الفواصل وعلامات التنصيص.");
+      alert("صيغة JSON غير صحيحة: " + (e && e.message ? e.message : "راجع الفواصل وعلامات التنصيص."));
     }
   };
 
